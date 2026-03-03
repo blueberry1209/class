@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Users, Printer, Trash2, UserPlus, Layout, Sparkles, Smile, Star, Heart, Download, Loader2, FileText } from 'lucide-react';
+import { Users, Trash2, UserPlus, Layout, Sparkles, Smile, Star, Heart, Download, Loader2 } from 'lucide-react';
 import html2canvas from 'html2canvas';
 
 // Types
@@ -74,10 +74,6 @@ export default function App() {
     return s;
   }, []);
 
-  const handlePrint = () => {
-    window.print();
-  };
-
   const handleSaveImage = async () => {
     if (chartRef.current === null) return;
     
@@ -125,43 +121,19 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col items-center p-4 md:p-8">
       {/* Header - No Print */}
-      <header className="w-full max-w-6xl flex flex-col md:flex-row justify-between items-center mb-8 no-print gap-4">
-        <div className="flex items-center gap-3">
+      <header className="w-full max-w-4xl flex flex-col items-center mb-8 no-print">
+        <motion.div 
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          className="flex items-center gap-3 mb-2"
+        >
           <div className="p-3 bg-sky-500 rounded-2xl shadow-lg shadow-sky-200">
             <Layout className="text-white w-8 h-8" />
           </div>
           <h1 className="text-3xl font-bold text-sky-600 tracking-tight">
             미래아름실 학생 자리표
           </h1>
-        </div>
-
-        <div className="flex gap-3">
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={handleSaveImage}
-            disabled={students.length === 0 || isSaving}
-            className="bg-emerald-500 hover:bg-emerald-600 disabled:bg-slate-300 text-white font-bold py-3 px-6 rounded-2xl shadow-lg transition-all flex items-center gap-2 border-2 border-white"
-          >
-            {isSaving ? (
-              <Loader2 size={20} className="animate-spin" />
-            ) : (
-              <Download size={20} />
-            )}
-            <span>이미지 저장</span>
-          </motion.button>
-
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={handlePrint}
-            disabled={students.length === 0}
-            className="bg-sky-500 hover:bg-sky-600 disabled:bg-slate-300 text-white font-bold py-3 px-6 rounded-2xl shadow-lg transition-all flex items-center gap-2 border-2 border-white"
-          >
-            <FileText size={20} />
-            <span>PDF 저장/인쇄</span>
-          </motion.button>
-        </div>
+        </motion.div>
       </header>
 
       <main className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8">
