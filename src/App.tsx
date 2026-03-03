@@ -121,7 +121,10 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col items-center p-4 md:p-8">
       {/* Header - No Print */}
-      <header className="w-full max-w-4xl flex flex-col items-center mb-8 no-print">
+      <header className="w-full max-w-6xl flex flex-col items-center mb-8 no-print relative">
+        <div className="absolute top-0 right-0 text-sky-400/70 text-sm font-medium italic">
+          Made by 최선희선생님
+        </div>
         <motion.div 
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
